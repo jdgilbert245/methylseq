@@ -18,10 +18,11 @@ process REVELIO {
 
     script:
     def args = task.ext.args ?: ''
+    def quality = task.ext.quality ? '-Q' : ''
     def prefix = task.ext.prefix ?: "${meta.id}"
     """
     revelio.py \\
-        -Q \\
+        ${quality} \\
         -T ${task.cpus} \\
         -t . \\
         ${args} \\
